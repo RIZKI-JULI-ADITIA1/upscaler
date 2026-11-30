@@ -123,29 +123,91 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 details summary{color:var(--mute)}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
 
-/* ===================== GERBANG MASUK / DAFTAR ===================== */
-#gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px 16px;overflow:auto}
+/* ===================== GERBANG MASUK / DAFTAR (LAMPU) ===================== */
+.auth{position:fixed;inset:0;z-index:30;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(8px,4vw,60px);padding:24px clamp(16px,6vw,90px);background:radial-gradient(900px 640px at 28% 46%,#15121a 0%,#08070a 62%,#050406 100%);--tx:#f3ece2;--mut:#a89b88;--line:rgba(255,230,200,.14);--acc2:#f0b36e;--bad:#ff9a8a;color:var(--tx)}
+.auth::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(transparent,rgba(30,18,10,.55));pointer-events:none;opacity:.7}
+.lampcol{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;z-index:1}
+.lamp{height:min(70vh,560px);width:auto;overflow:visible;display:block}
+.halo{position:absolute;left:50%;top:26%;width:1500px;height:1200px;max-width:none;transform:translate(-50%,-34%);background:radial-gradient(closest-side,rgba(255,170,85,.30),rgba(255,140,60,.11) 46%,transparent 74%);opacity:0;transition:opacity 1.2s;pointer-events:none}
+.lit,.onl{opacity:0;transition:opacity 1s}
+.auth.on .halo,.auth.on .lit,.auth.on .onl{opacity:1}
+.auth.on .halo,.auth.on .lit{animation:flick .9s both}
+@keyframes flick{0%{opacity:0}8%{opacity:.85}16%{opacity:.1}30%{opacity:.95}44%{opacity:.4}60%{opacity:1}100%{opacity:1}}
+#pullg{cursor:grab;touch-action:none;outline:none}#pullg:active{cursor:grabbing}
+#pullg .ring{opacity:0;transition:opacity .2s}#pullg:focus-visible .ring{opacity:1}
+.hint{margin:10px 0 0;font-size:12px;letter-spacing:.05em;color:#8f8272;text-align:center;transition:color .6s}
+.auth:not(.on) .hint{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{color:#d9b887}}
+#gate.auth{z-index:80;--ink:#f3ece2;--mute:#a89b88;--line:rgba(255,230,200,.14);--acc:#f0b36e;--accf:#2b1706;--panel:rgba(255,240,220,.06);--err:#ff9a8a;--ok:#9be7c4}
 #gate[hidden]{display:none}
-.gcard{width:100%;max-width:420px;padding:28px 26px 24px;border-radius:26px;background:var(--panel);border:1px solid var(--line);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 28px 70px rgba(2,4,24,.5);display:flex;flex-direction:column;gap:14px}
-.gcard h2{font:800 clamp(1.8rem,6vw,2.3rem)/1.05 "Bricolage Grotesque","Segoe UI",sans-serif;letter-spacing:-.03em;margin:0}
+.gcard{width:100%;max-width:420px;justify-self:center;z-index:1;padding:30px 28px 24px;border-radius:24px;background:linear-gradient(180deg,rgba(255,240,220,.075),rgba(255,240,220,.025));border:1px solid rgba(255,225,190,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,235,210,.08);display:flex;flex-direction:column;gap:14px;opacity:0;visibility:hidden;transform:translateY(16px) scale(.985);transition:opacity .5s,transform .5s,visibility 0s .5s}
+#gate.on .gcard{opacity:1;visibility:visible;transform:none;transition:opacity .9s .4s,transform .9s .4s cubic-bezier(.2,.8,.2,1),visibility 0s 0s}
+.gcard h2{font:800 clamp(1.8rem,6vw,2.3rem)/1.05 "Bricolage Grotesque","Segoe UI",sans-serif;letter-spacing:-.03em;margin:0;color:#fbf4ea}
 .gcard .seg{display:flex;align-self:stretch}.gcard .seg button{flex:1;padding:10px 12px}
 .gform{display:flex;flex-direction:column;gap:12px}
-.gin{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.08);color:var(--ink);width:100%}
+.gin{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,245,230,.06);color:#f6efe6;width:100%}
 .gck{flex-direction:row;align-items:center;gap:9px;color:var(--ink)}
 .gcard .glnk{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--acc);padding:6px 0!important;font-weight:600;cursor:pointer;text-align:left;align-self:flex-start}
 .gerr,.gok{margin:0;font-size:.9rem;min-height:1.3em}.gerr{color:var(--err)}.gok{color:var(--ok)}
 .gcode{font:700 1.5rem "Bricolage Grotesque",sans-serif;letter-spacing:.08em;margin:4px 0;word-break:break-all;user-select:all}
-.usr{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:12px;color:var(--mute);font-size:.92rem}
+@media(max-width:860px){.auth{grid-template-columns:1fr;align-content:start;row-gap:6px;padding:14px 16px 40px}.lamp{height:min(46vh,400px)}.halo{width:900px;height:900px}.gcard{margin-top:4px}}
+.usr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;color:var(--mute);font-size:.92rem}.usr .mn{display:flex;gap:8px;flex-wrap:wrap}.usr .sp{flex:1}
 .usr button{padding:7px 14px;font-size:.9rem}
 @keyframes gshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .gcard.shake{animation:gshake .3s}
 </style>
 </head>
 <body>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="gcard" id="gcard"><h2 id="gt">Studio Gambar</h2><p class="sub" id="gs">Memuat…</p><div id="gc"></div></div></div>
+<div id="gate" class="auth" role="dialog" aria-modal="true" aria-labelledby="gt">
+ <div class="lampcol">
+  <div class="halo" aria-hidden="true"></div>
+  <svg class="lamp" viewBox="0 0 300 560" role="group" aria-label="Lampu berdiri">
+   <defs>
+    <linearGradient id="lShOff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2d34"/><stop offset="1" stop-color="#121216"/></linearGradient>
+    <linearGradient id="lShOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdca8"/><stop offset=".55" stop-color="#f2ab5e"/><stop offset="1" stop-color="#c98238"/></linearGradient>
+    <linearGradient id="lPole" x1="0" x2="1"><stop offset="0" stop-color="#37373e"/><stop offset=".5" stop-color="#16161a"/><stop offset="1" stop-color="#2b2b31"/></linearGradient>
+    <linearGradient id="lGold" x1="0" x2="1"><stop offset="0" stop-color="#e2bd76"/><stop offset=".5" stop-color="#9c7a36"/><stop offset="1" stop-color="#d4ae66"/></linearGradient>
+    <linearGradient id="lUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb867" stop-opacity=".42"/><stop offset="1" stop-color="#ffb867" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lDn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbb6e" stop-opacity=".55"/><stop offset="1" stop-color="#ffae5a" stop-opacity=".05"/></linearGradient>
+    <radialGradient id="lPool"><stop offset="0" stop-color="#ffb55f" stop-opacity=".55"/><stop offset="1" stop-color="#ffb55f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lBulb"><stop offset="0" stop-color="#fff6e0"/><stop offset=".45" stop-color="#ffd596" stop-opacity=".9"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient>
+    <filter id="lBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+   </defs>
+   <g class="lit" aria-hidden="true">
+    <polygon points="104,64 196,64 330,-170 -30,-170" fill="url(#lUp)" filter="url(#lBlur)"/>
+    <polygon points="70,180 230,180 372,530 -72,530" fill="url(#lDn)" filter="url(#lBlur)"/>
+    <ellipse cx="150" cy="524" rx="165" ry="30" fill="url(#lPool)"/>
+   </g>
+   <ellipse cx="150" cy="526" rx="58" ry="13" fill="#0c0c0f"/>
+   <ellipse cx="150" cy="520" rx="56" ry="13" fill="#1b1b20"/>
+   <ellipse cx="150" cy="514" rx="42" ry="9" fill="#2a2a30"/>
+   <rect x="145" y="196" width="10" height="320" fill="url(#lPole)"/>
+   <rect x="140" y="298" width="20" height="9" rx="2" fill="url(#lGold)"/>
+   <rect x="141" y="190" width="18" height="10" rx="2" fill="url(#lGold)"/>
+   <g id="pullg" role="button" tabindex="0" aria-pressed="false" aria-label="Tali lampu. Tarik untuk menyalakan atau mematikan lampu">
+    <g id="cordg">
+     <line x1="214" y1="140" x2="214" y2="292" stroke="#8d8577" stroke-width="1.6"/>
+     <circle class="ring" cx="214" cy="299" r="15" fill="none" stroke="#f0b36e" stroke-width="2"/>
+     <circle cx="214" cy="298" r="5.5" fill="url(#lGold)"/>
+     <path d="M214 303 l-3.2 13 h6.4 z" fill="#c9a35a"/>
+     <circle cx="214" cy="302" r="26" fill="transparent"/>
+    </g>
+   </g>
+   <path d="M106 64 Q150 56 194 64 L232 178 Q150 192 68 178 Z" fill="url(#lShOff)" stroke="#3a3a42" stroke-width="1"/>
+   <path class="onl" d="M106 64 Q150 56 194 64 L232 178 Q150 192 68 178 Z" fill="url(#lShOn)"/>
+   <ellipse cx="150" cy="64" rx="44" ry="5" fill="#0b0b0e"/>
+   <ellipse class="onl" cx="150" cy="64" rx="44" ry="5" fill="#d99a52"/>
+   <ellipse cx="150" cy="179" rx="82" ry="10" fill="#0b0b0e"/>
+   <ellipse class="onl" cx="150" cy="179" rx="82" ry="10" fill="#ffe3b8"/>
+   <circle class="onl" cx="150" cy="192" r="34" fill="url(#lBulb)"/>
+   <circle class="onl" cx="150" cy="188" r="9" fill="#fff3d6"/>
+  </svg>
+  <p class="hint" id="hint" role="status">Tarik tali untuk menyalakan lampu</p>
+ </div>
+<div class="gcard" id="gcard" inert aria-hidden="true"><h2 id="gt">Studio Gambar</h2><p class="sub" id="gs">Memuat…</p><div id="gc"></div></div></div>
 <div id="zv" class="hide"><button id="zx">Tutup</button><p class="note" id="zn"></p><div id="zs"><img id="zi" alt="Detail"></div></div>
 <div class="wrap" hidden>
-<div class="usr hide" id="usr"><span id="usrn"></span><button type="button" class="alt" id="usrx">Keluar</button></div>
+<div class="usr" id="usr"><div class="mn"><button type="button" id="mNew">+ Gambar baru</button><button type="button" class="alt" id="mReset">Mulai ulang</button><button type="button" class="alt hide" id="mDash">Buka dasbor</button></div><span class="sp"></span><span id="usrn"></span><button type="button" class="alt" id="usrx">Keluar</button></div>
 <header class="top">
   <div>
     <h1>Studio Gambar</h1>
@@ -258,6 +320,10 @@ details summary{color:var(--mute)}
         <select id="bgc"><option value="transparent">Transparan (PNG)</option><option value="#ffffff">Putih</option><option value="#000000">Hitam</option><option value="custom">Warna pilihan</option></select>
       </label>
       <input id="bgcol" type="color" value="#3a3cf0" class="hide" aria-label="Warna latar pilihan">
+      <label><b>Metode pemisahan</b>
+        <select id="bgm"><option value="auto">Otomatis (latar polos: presisi warna, selain itu: AI)</option><option value="ai">AI saja (foto, rambut, bulu)</option><option value="solid">Latar polos saja (logo, teks, ilustrasi)</option></select>
+      </label>
+      <label style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="bgin"><span><b style="display:inline">Hapus juga warna latar yang terkurung</b> (misalnya bagian dalam huruf; hanya untuk latar polos)</span></label>
       <label><b>Kualitas pemotongan</b>
         <select id="bgq"><option value="hi">Akurat (model penuh ±176 MB, unduh sekali)</option><option value="lo">Cepat (model ringan ±44 MB)</option></select>
       </label>
@@ -320,7 +386,7 @@ const sset = (id, ingat) => { try { sessionStorage.removeItem(KS); localStorage.
 // Dibuka di dalam dasbor yang sudah login admin: tidak perlu gerbang lagi.
 let emb = false;
 try { emb = !!(window.frameElement && window.frameElement.id === 'stuf' && window.parent.document.getElementById('app') && !window.parent.document.getElementById('app').hidden); } catch(e){}
-if(emb){ gate.hidden = true; wrap.hidden = false; return; }
+if(emb){ gate.hidden = true; wrap.hidden = false; g('usrn').classList.add('hide'); g('usrx').classList.add('hide'); return; }
 
 let mode = 'masuk', note = '', pending = null, acc = null;
 const fld = (n, l, t, x = '') => '<label>' + l + '<input class="gin" name="' + n + '" type="' + t + '" required ' + x + '></label>';
@@ -332,7 +398,7 @@ function view(){
   if(mode === 'masuk'){
     s.textContent = 'Masuk dulu untuk memakai alat ini.';
     h = tabs() + '<form class="gform" novalidate>' + fld('email', 'Email', 'email', 'autocomplete="username"') + fld('sandi', 'Kata sandi', 'password', 'autocomplete="current-password"') +
-      '<label class="gck"><input type="checkbox" name="ingat"> Ingat saya di perangkat ini</label>' + msg() + '<button type="submit">Masuk</button><button type="button" class="glnk" data-m="lupa">Lupa kata sandi?</button></form>';
+      '<label class="gck"><input type="checkbox" name="ingat" checked> Ingat saya di perangkat ini</label>' + msg() + '<button type="submit">Masuk</button><button type="button" class="glnk" data-m="lupa">Lupa kata sandi?</button></form>';
   } else if(mode === 'daftar'){
     s.textContent = 'Buat akun Upscaler. Hanya butuh nama, email, dan kata sandi.';
     h = tabs() + '<form class="gform" novalidate>' + fld('nama', 'Nama', 'text', 'maxlength="60" autocomplete="name"') + fld('email', 'Email', 'email', 'autocomplete="username"') +
@@ -353,7 +419,7 @@ function err(m){ const e = g('gerr'); if(e) e.textContent = m; const k = g('gcar
 function enter(u, ingat, nyata){
   acc = u; sset(u.id, ingat);
   if(nyata){ const a = U(), x = a.find(y => y.id === u.id); if(x){ x.terakhir = Date.now(); wr(KU, a); } }
-  gate.hidden = true; wrap.hidden = false; g('usr').classList.remove('hide'); g('usrn').textContent = u.nama;
+  gate.hidden = true; wrap.hidden = false; g('usrn').textContent = u.nama;
 }
 
 const H = {
@@ -409,6 +475,25 @@ addEventListener('storage', e => {
   if(e.key === KU && !U().some(x => x.id === acc.id)){ sset(''); location.reload(); }
 });
 
+// ---- lampu: tarik tali untuk membuka kartu masuk ----
+function tek(){ try { const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), gn = A.createGain(), t = A.currentTime; o.type = 'square'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(70, t + .05); gn.gain.setValueAtTime(.04, t); gn.gain.exponentialRampToValueAtTime(.0001, t + .07); o.connect(gn); gn.connect(A.destination); o.start(); o.stop(t + .08); setTimeout(() => A.close(), 250); } catch(e){} }
+function lampSet(on, silent){
+  const c = g('gcard'); gate.classList.toggle('on', on); g('pullg').setAttribute('aria-pressed', on); c.inert = !on; c.setAttribute('aria-hidden', String(!on));
+  g('hint').textContent = on ? 'Tarik lagi untuk mematikan lampu' : 'Tarik tali untuk menyalakan lampu';
+  if(silent) return; tek();
+  if(on) setTimeout(() => { const i = g('gc').querySelector('input'); try { if(i && matchMedia('(pointer:fine)').matches) i.focus({ preventScroll: true }); } catch(e){} }, 700);
+}
+(() => {
+  const pg = g('pullg'), c = g('cordg'); let y0 = null, dy = 0, mv = 0;
+  const put = (v, an) => { c.style.transition = an ? 'transform .45s cubic-bezier(.3,1.7,.5,1)' : 'none'; c.style.transform = 'translateY(' + v + 'px)'; };
+  const flip = () => lampSet(!gate.classList.contains('on'));
+  pg.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; mv = 0; try { pg.setPointerCapture(e.pointerId); } catch(x){} e.preventDefault(); });
+  pg.addEventListener('pointermove', e => { if(y0 === null) return; const r = e.clientY - y0; mv = Math.max(mv, Math.abs(r)); dy = Math.max(0, Math.min(24, r)); put(dy, false); });
+  pg.addEventListener('pointerup', () => { if(y0 === null) return; const ok = dy >= 12 || mv < 5; y0 = null; if(ok && mv < 5){ put(10, true); setTimeout(() => put(0, true), 110); } else put(0, true); if(ok) flip(); dy = 0; });
+  pg.addEventListener('pointercancel', () => { y0 = null; put(0, true); });
+  pg.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); put(14, true); setTimeout(() => put(0, true), 120); flip(); } });
+})();
+
 const sid = sget(), cur = sid && U().find(x => x.id === sid);
 if(cur) enter(cur, !!(function(){ try { return localStorage.getItem(KS); } catch(e){ return ''; } })(), false); else view();
 })();
@@ -416,6 +501,8 @@ if(cur) enter(cur, !!(function(){ try { return localStorage.getItem(KS); } catch
 <script>
 const $ = id => document.getElementById(id);
 let tool = 'up', srcImg = null, srcFile = null, outCanvas = null, upURL = '', bg = null;
+let busy = false;
+const setBusy = v => { busy = v; $('mNew').disabled = v; $('mReset').disabled = v; };
 let session = null, sessionKey = '', curView = 'cmp';
 const setStatus = (t, c='') => { $('status').textContent = t; $('status').className = c; };
 const setBar = p => { $('bar').firstElementChild.style.width = Math.round(p*100) + '%'; };
@@ -466,6 +553,7 @@ $('zx').onclick = () => $('zv').classList.add('hide');
 
 // ---------- Input ----------
 function loadFile(f){
+  if(busy) return setStatus('Tunggu proses yang berjalan selesai dulu, lalu pilih gambar baru.', 'err');
   if(!f || !(f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tiff?)$/i.test(f.name))) return setStatus('File harus berupa gambar.', 'err');
   const bad = () => setStatus('Browser ini tidak bisa membaca format gambar tersebut (HEIC/TIFF sering tidak didukung). Ubah dulu ke JPG, PNG, atau WebP.', 'err');
   const rd = new FileReader();   // data URL, bukan blob:, supaya tetap jalan di pratinjau yang membatasi blob
@@ -485,7 +573,31 @@ function loadFile(f){
 }
 $('drop').onclick = () => $('file').click();
 $('drop').onkeydown = e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('file').click(); } };
-$('file').onchange = e => loadFile(e.target.files[0]);
+$('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; loadFile(f); };   // dikosongkan supaya gambar yang sama bisa dipilih lagi
+
+// ---------- Menu: gambar baru tanpa muat ulang dan tanpa login ulang ----------
+function resetAll(){
+  if(busy) return;
+  srcImg = null; srcFile = null; outCanvas = null; bg = null; curView = 'cmp';
+  if(upURL){ try { URL.revokeObjectURL(upURL); } catch(e){} upURL = ''; }
+  $('before').removeAttribute('src'); $('after').removeAttribute('src'); $('file').value = '';
+  $('zv').classList.add('hide'); $('slider').value = 50; setSlider(50);
+  $('info').textContent = 'Belum ada gambar.'; $('dim').textContent = ''; $('go').disabled = true; setStatus(''); setBar(0);
+  refresh(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('mNew').onclick = () => { if(!busy) $('file').click(); };
+$('mReset').onclick = resetAll;
+const wrapEl = document.querySelector('.wrap');
+document.addEventListener('dragover', e => { if(!wrapEl.hidden) e.preventDefault(); });
+document.addEventListener('drop', e => {            // seret gambar ke bagian mana pun di halaman untuk mengganti gambar
+  if(wrapEl.hidden || e.defaultPrevented) return; e.preventDefault();
+  const f = e.dataTransfer && e.dataTransfer.files[0]; if(f) loadFile(f);
+});
+document.addEventListener('paste', e => {           // atau tempel (Ctrl+V) gambar dari clipboard
+  if(wrapEl.hidden || busy) return;
+  const it = [...(e.clipboardData ? e.clipboardData.items : [])].find(x => x.type.startsWith('image/'));
+  if(it){ e.preventDefault(); loadFile(it.getAsFile()); }
+});
 ['dragover','dragenter'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
 ['dragleave','drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
 $('drop').addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
@@ -954,36 +1066,77 @@ function decontam(){
     d[i*4+2] = orig[i*4+2]*(1-m) + (B[i]/wt)*m;
   }
 }
+// Latar polos (logo, teks, ilustrasi): warna latar dibaca dari pinggir gambar. Hasilnya null kalau pinggirnya tidak seragam.
+function detectSolid(d, w, h, force){
+  const pts = [], step = Math.max(1, Math.floor(2*(w + h)/4000));
+  const add = (x, y) => { const o = (y*w + x)*4; pts.push([d[o], d[o+1], d[o+2], d[o+3]]); };
+  for(let x = 0; x < w; x += step){ add(x, 0); add(x, h-1); }
+  for(let y = 0; y < h; y += step){ add(0, y); add(w-1, y); }
+  const med = k => { const a = pts.map(p => p[k]).sort((p, q) => p - q); return a[a.length >> 1]; };
+  if(med(3) < 128) return null;                               // gambar sudah transparan: pakai AI
+  const c = [med(0), med(1), med(2)]; let ok = 0;
+  for(const p of pts){ const dr = p[0]-c[0], dg = p[1]-c[1], db = p[2]-c[2]; if(dr*dr + dg*dg + db*db <= 196) ok++; }
+  return (force || ok/pts.length >= 0.95) ? c : null;
+}
+// Mask dari selisih warna terhadap latar. all=false: hanya latar yang tersambung ke tepi (bagian dalam huruf tetap utuh).
+function solidMask(d, w, h, c, all){
+  const n = w*h, FL = 60, LO = 12, dist = new Uint8Array(n), inb = new Uint8Array(n), raw = new Uint8ClampedArray(n);
+  for(let i = 0; i < n; i++){ const o = i*4, dr = d[o]-c[0], dg = d[o+1]-c[1], db = d[o+2]-c[2], v = Math.sqrt(dr*dr + dg*dg + db*db); dist[i] = v > 255 ? 255 : v; }
+  if(all){ for(let i = 0; i < n; i++) inb[i] = dist[i] < FL ? 1 : 0; }
+  else {
+    const st = new Int32Array(n); let sp = 0;
+    const seed = p => { if(!inb[p] && dist[p] < FL){ inb[p] = 1; st[sp++] = p; } };
+    for(let x = 0; x < w; x++){ seed(x); seed((h-1)*w + x); }
+    for(let y = 0; y < h; y++){ seed(y*w); seed(y*w + w-1); }
+    while(sp){
+      const p = st[--sp], x = p % w;
+      if(x > 0)       seed(p-1);
+      if(x < w-1)     seed(p+1);
+      if(p >= w)      seed(p-w);
+      if(p < n-w)     seed(p+w);
+    }
+  }
+  for(let i = 0; i < n; i++){ if(!inb[i]) raw[i] = 255; else { const t = (dist[i] - LO)/(FL - LO); raw[i] = t <= 0 ? 0 : t >= 1 ? 255 : Math.round(t*255); } }
+  return raw;
+}
 async function runBg(){
   const w = srcImg.naturalWidth, h = srcImg.naturalHeight, S = 1024, N = S*S;
-  const q = $('bgq').value, sessB = await bgSession(q);
-  const src = document.createElement('canvas'); src.width = w; src.height = h;
-  src.getContext('2d').drawImage(srcImg, 0, 0);
-  setStatus('Memisahkan objek dari latar (1/2)…'); setBar(0.25); await tick();
-  const o1 = await bgInfer(sessB, src, S, false);
-  setStatus('Memisahkan objek dari latar (2/2)…'); setBar(0.55); await tick();
-  const o2 = await bgInfer(sessB, src, S, true);
-  setStatus('Merapikan tepi objek…'); setBar(0.8); await tick();
-  const mc = document.createElement('canvas'); mc.width = S; mc.height = S;
-  const mx2 = mc.getContext('2d'), md = mx2.createImageData(S, S);
-  for(let i = 0; i < N; i++){
-    let v = (o1[i] + o2[i])/2;
-    v = v < 0.06 ? 0 : v > 0.94 ? 1 : (v - 0.06)/0.88;      // buang bayangan samar, tegaskan objek
-    md.data[i*4] = md.data[i*4+1] = md.data[i*4+2] = 255; md.data[i*4+3] = Math.round(v*255);
-  }
-  mx2.putImageData(md, 0, 0);
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const x = c.getContext('2d', { willReadFrequently: true });
   x.drawImage(srcImg, 0, 0); const rgb = x.getImageData(0, 0, w, h);
-  x.clearRect(0, 0, w, h); x.imageSmoothingQuality = 'high'; x.drawImage(mc, 0, 0, w, h);
-  const cut = x.getImageData(0, 0, w, h).data, raw = new Uint8ClampedArray(w*h);
-  for(let i = 0; i < raw.length; i++) raw[i] = cut[i*4+3];
+  const mode = $('bgm').value, sol = mode === 'ai' ? null : detectSolid(rgb.data, w, h, mode === 'solid'), all = !!(sol && $('bgin').checked);
+  let raw;
+  if(sol){
+    setStatus('Latar polos terdeteksi. Memisahkan dengan presisi warna…'); setBar(0.5); await tick();
+    raw = solidMask(rgb.data, w, h, sol, all);
+  } else {
+    const q = $('bgq').value, sessB = await bgSession(q);
+    const src = document.createElement('canvas'); src.width = w; src.height = h;
+    src.getContext('2d').drawImage(srcImg, 0, 0);
+    setStatus('Memisahkan objek dari latar (1/2)…'); setBar(0.25); await tick();
+    const o1 = await bgInfer(sessB, src, S, false);
+    setStatus('Memisahkan objek dari latar (2/2)…'); setBar(0.55); await tick();
+    const o2 = await bgInfer(sessB, src, S, true);
+    setStatus('Merapikan tepi objek…'); setBar(0.8); await tick();
+    const mc = document.createElement('canvas'); mc.width = S; mc.height = S;
+    const mx2 = mc.getContext('2d'), md = mx2.createImageData(S, S);
+    for(let i = 0; i < N; i++){
+      let v = (o1[i] + o2[i])/2;
+      v = v < 0.06 ? 0 : v > 0.94 ? 1 : (v - 0.06)/0.88;      // buang bayangan samar, tegaskan objek
+      md.data[i*4] = md.data[i*4+1] = md.data[i*4+2] = 255; md.data[i*4+3] = Math.round(v*255);
+    }
+    mx2.putImageData(md, 0, 0);
+    x.clearRect(0, 0, w, h); x.imageSmoothingQuality = 'high'; x.drawImage(mc, 0, 0, w, h);
+    const cut = x.getImageData(0, 0, w, h).data; raw = new Uint8ClampedArray(w*h);
+    for(let i = 0; i < raw.length; i++) raw[i] = cut[i*4+3];
+  }
   guidedRefine(rgb.data, raw, w, h);
   const cv = $('cv'); cv.width = w; cv.height = h;
-  bg = { w, h, rgb, orig: new Uint8ClampedArray(rgb.data), raw, proc: new Uint8ClampedArray(w*h), edit: new Uint8Array(w*h), ready: true, ctx: cv.getContext('2d') };
+  bg = { w, h, rgb, orig: new Uint8ClampedArray(rgb.data), raw, proc: new Uint8ClampedArray(w*h), edit: new Uint8Array(w*h), ready: true, ctx: cv.getContext('2d'), solid: !!sol, all };
   setStatus('Membersihkan tepi…'); await tick();
   postBg(); refresh(); paintBg();
 }
+$('bgin').onchange = () => { if(bg && bg.solid && !busy) $('go').click(); };
 
 // komponen terhubung (flood fill 4 arah)
 function label(a, w, h, pred){
@@ -1003,19 +1156,38 @@ function label(a, w, h, pred){
   }
   return { lab, sz, tb };
 }
+// pelebaran mask biner (kotak) dengan jumlah kumulatif: cepat untuk gambar besar
+function dilate(m, w, h, R){
+  const P = new Int32Array(Math.max(w, h) + 1);
+  for(let y = 0; y < h; y++){
+    const b = y*w; P[0] = 0; for(let x = 0; x < w; x++) P[x+1] = P[x] + (m[b+x] ? 1 : 0);
+    for(let x = 0; x < w; x++){ const lo = x - R < 0 ? 0 : x - R, hi = x + R + 1 > w ? w : x + R + 1; m[b+x] = P[hi] - P[lo] > 0 ? 255 : 0; }
+  }
+  for(let x = 0; x < w; x++){
+    P[0] = 0; for(let y = 0; y < h; y++) P[y+1] = P[y] + (m[y*w+x] ? 1 : 0);
+    for(let y = 0; y < h; y++){ const lo = y - R < 0 ? 0 : y - R, hi = y + R + 1 > h ? h : y + R + 1; m[y*w+x] = P[hi] - P[lo] > 0 ? 255 : 0; }
+  }
+}
 function postBg(){
   const { w, h, raw } = bg, n = w*h, a = new Uint8ClampedArray(raw);
   const clean = +$('clean').value, soft = +$('soft').value, shift = +$('shift').value;
   if(clean > 0){
     const min = Math.max(24, Math.round(n*clean/10000));
     // 1) buang bintik objek kecil yang terpisah, lalu singkirkan sisa halonya
-    const f = label(a, w, h, v => v > 40), keep = new Uint8ClampedArray(n);
-    for(let i = 0; i < n; i++) if(f.lab[i] && f.sz[f.lab[i]] >= min) keep[i] = 255;
+    // Bintik dinilai per KELOMPOK: bagian yang berdekatan (huruf dalam satu tulisan, detail di dekat logo) digabung dulu,
+    // jadi tulisan kecil yang dekat objek utama tidak ikut terhapus. Hanya bintik yang benar-benar terpisah jauh yang dibuang.
+    const dl = new Uint8ClampedArray(n); for(let i = 0; i < n; i++) dl[i] = a[i] > 40 ? 255 : 0;
+    dilate(dl, w, h, Math.max(4, Math.round(Math.max(w, h)/70)));
+    const f = label(dl, w, h, v => v > 0), cnt = new Float64Array(f.sz.length), keep = new Uint8ClampedArray(n);
+    for(let i = 0; i < n; i++) if(f.lab[i] && a[i] > 40) cnt[f.lab[i]]++;
+    for(let i = 0; i < n; i++) if(f.lab[i] && a[i] > 40 && cnt[f.lab[i]] >= min) keep[i] = 255;
     boxBlur(keep, w, h, 3, 1, 0);
     for(let i = 0; i < n; i++) if(!keep[i]) a[i] = 0;
     // 2) tutup lubang kecil di dalam objek
-    const g = label(a, w, h, v => v <= 40);
-    for(let i = 0; i < n; i++){ const l = g.lab[i]; if(l && !g.tb[l] && g.sz[l] < min) a[i] = 255; }
+    if(!bg.all){
+      const g = label(a, w, h, v => v <= 40);
+      for(let i = 0; i < n; i++){ const l = g.lab[i]; if(l && !g.tb[l] && g.sz[l] < min) a[i] = 255; }
+    }
   }
   if(soft > 0){ boxBlur(a, w, h, soft, 1, 0); boxBlur(a, w, h, soft, 1, 0); }
   const t = 128 + shift*22, k = 1 + soft*.5, lut = new Uint8ClampedArray(256);
@@ -1068,7 +1240,7 @@ function tgt(){ const v = $('target').value, L = Math.max(srcImg.naturalWidth, s
 // ---------- Jalankan ----------
 $('go').onclick = async () => {
   if(!srcImg) return;
-  $('go').disabled = true; setBar(0); const t0 = performance.now();
+  $('go').disabled = true; setBusy(true); setBar(0); const t0 = performance.now();
   try {
     setStatus('Menyiapkan…'); await tick();
     if(tool === 'up'){
@@ -1092,14 +1264,14 @@ $('go').onclick = async () => {
       $('dim').textContent = 'Sebelum ' + srcImg.naturalWidth + ' × ' + srcImg.naturalHeight + ' px, sesudah ' + outCanvas.width + ' × ' + outCanvas.height + ' px. Geser garis untuk membandingkan dan zoom untuk melihat detail.' + note;
     } else {
       await runBg();
-      $('dim').textContent = 'Masih ada yang kurang rapi? Pakai kuas hapus untuk membuang sisa latar, atau kuas pulihkan untuk mengembalikan bagian objek yang ikut terhapus.';
+      $('dim').textContent = (bg.solid ? 'Latar polos terdeteksi, jadi dipisahkan dengan presisi warna (tanpa AI). Untuk foto atau rambut, ganti Metode pemisahan ke AI saja. ' : '') + 'Masih ada yang kurang rapi? Pakai kuas hapus untuk membuang sisa latar, atau kuas pulihkan untuk mengembalikan bagian objek yang ikut terhapus.';
     }
     setBar(1); setStatus('Selesai dalam ' + ((performance.now()-t0)/1000).toFixed(1) + ' detik.', 'ok'); refresh();
   } catch(e){
     console.error(e);
     setStatus((e && e.message ? e.message : String(e)) + (tool === 'up' ? ' Coba tile lebih kecil atau mode Cepat.' : ''), 'err');
   }
-  $('go').disabled = false;
+  $('go').disabled = false; setBusy(false);
 };
 
 // ---------- Unduh ----------
@@ -1151,6 +1323,17 @@ if(!(navigator.share && navigator.canShare)) $('dlshare').classList.add('hide');
 fetch('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/package.json').then(r => { if(!r.ok) throw 0; }).catch(() => $('net').classList.remove('hide'));
 $('mode').onchange();
 refresh();
+// ---------- Tautan ke dasbor (hanya akun admin, hanya kalau file dasbor ada di folder yang sama) ----------
+const DASBOR_URL = 'dasbor.html';   // ganti kalau nama file dasbor Anda berbeda
+(async () => {
+  try {
+    if(window.frameElement) return;   // di dalam dasbor tidak perlu
+    const us = JSON.parse(localStorage.getItem('adm_users') || '[]'), sid = sessionStorage.getItem('stu_s') || localStorage.getItem('stu_s');
+    const u = us.find(x => x.id === sid); if(!u || u.peran === 'Pengguna') return;
+    const r = await fetch(DASBOR_URL, { method: 'HEAD' }); if(!r.ok) return;
+    $('mDash').classList.remove('hide'); $('mDash').onclick = () => { location.href = DASBOR_URL; };
+  } catch(e){}
+})();
 </script>
 </body>
 </html>
